@@ -43,7 +43,7 @@ In this `EventBridge`, the **Source** is `S3` and the **Target** is `CodePipelin
 When there is an event in `S3` that can be processed by `EventBridge`, it is conveyed to `EventBridge`.
 Then `EventBridge` checks whether the event matches a rule. If it matches, `EventBridge` triggers a target.
 Let's see how the rule look.
-```
+``` yml
 {
   "source": ["aws.s3"],
   "detail-type": ["AWS API Call via CloudTrail"],
@@ -73,7 +73,7 @@ We'll deploy the image using `CodeDeploy`.
 Because there is no direct connection between `CodeBuild` and `CodeDeploy`, `CodeDeploy` cannot determine which image was just built by `CodeBuild` when it starts deploying.
 To ensure `CodeDeploy` knows which image to deploy. write the information about the image to a file named `imagedefinitions.json`. ([See full build code](https://github.com/psh9508/AuthServer/blob/main/.pipeline/buildspec-build.yml))
 
-```
+``` yml
 # Commands omitted for brevity
 post_build:
     commands:
